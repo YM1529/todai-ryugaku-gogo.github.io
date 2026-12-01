@@ -1075,3 +1075,252 @@ ol {
 	background-color: var(--color-primary);
 	color: white;
 }
+
+/* =========================================================
+   Upcoming events carousel (home)
+   ========================================================= */
+
+.upcoming-section .upcoming-title {
+	font-size: clamp(1.6rem, 3vw, 2.2rem);
+	font-weight: 400;
+}
+
+.carousel {
+	position: relative;
+}
+
+.carousel-track {
+	display: flex;
+	gap: 1rem;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+	padding: 0.25rem 0.1rem 0.75rem;
+}
+
+.carousel-track::-webkit-scrollbar {
+	display: none;
+}
+
+/* ---- カード ---- */
+.upcoming-card {
+	flex: 0 0 280px;
+	scroll-snap-align: start;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	background-color: var(--color-white);
+	border: 1px solid var(--color-border);
+	border-radius: 1.2rem;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+	/* 下からフェードイン（JSが .is-visible を付ける） */
+	opacity: 0;
+	transform: translateY(40px);
+	transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.upcoming-card.is-visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+/* ---- 画像＋右上バッジ ---- */
+.upcoming-card-media {
+	position: relative;
+}
+
+.upcoming-card-media img,
+.upcoming-card-noimage {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	background-color: var(--color-light-blue);
+}
+
+.upcoming-badge {
+	position: absolute;
+	top: 0.5rem;
+	right: 0.5rem;
+	padding: 0.1rem 0.6rem;
+	border-radius: 999px;
+	background-color: rgba(255, 255, 255, 0.92);
+	font-size: 0.72rem;
+	font-weight: 700;
+	line-height: 1.6;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.badge-inperson {
+	color: var(--color-primary);
+}
+
+.badge-online {
+	color: #2e9e5b;
+}
+
+/* ---- カード本文 ---- */
+.upcoming-card-body {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	padding: 0.9rem 1rem 1rem;
+}
+
+.upcoming-date {
+	margin: 0 0 0.2rem;
+	color: var(--color-primary);
+	font-size: 0.85rem;
+	font-weight: 700;
+}
+
+.upcoming-card h3 {
+	margin: 0 0 0.4rem;
+	font-size: 1.1rem;
+}
+
+.upcoming-card-body p:not(.upcoming-date) {
+	margin: 0 0 0.75rem;
+	font-size: 0.85rem;
+	line-height: 1.6;
+	color: var(--color-muted);
+}
+
+.upcoming-link {
+	margin-top: auto;
+	align-self: flex-start;
+	padding: 0.3rem 0.9rem;
+	border-radius: 999px;
+	background-color: var(--color-primary);
+	color: var(--color-white);
+	font-size: 0.8rem;
+	font-weight: 500;
+}
+
+.upcoming-link:hover,
+.upcoming-link:focus {
+	background-color: var(--color-primary-dark);
+	color: var(--color-white);
+	text-decoration: none;
+}
+
+.carousel-message {
+	margin: 0;
+	padding: 1rem 0;
+	color: var(--color-muted);
+}
+
+/* ---- 矢印 ---- */
+.carousel-arrow {
+	position: absolute;
+	top: 40%;
+	z-index: 2;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 1px solid var(--color-border);
+	border-radius: 50%;
+	background-color: var(--color-white);
+	color: var(--color-primary);
+	font-size: 0.8rem;
+	cursor: pointer;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+	transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.carousel-arrow:hover:not(:disabled) {
+	background-color: var(--color-light-blue);
+}
+
+.carousel-arrow:disabled {
+	opacity: 0.35;
+	cursor: default;
+}
+
+.carousel-arrow[hidden] {
+	display: none;
+}
+
+.carousel-prev {
+	left: -14px;
+}
+
+.carousel-next {
+	right: -14px;
+}
+
+@media screen and (max-width: 800px) {
+	.upcoming-card {
+		flex-basis: min(80%, 280px);
+	}
+
+	.carousel-prev {
+		left: -6px;
+	}
+
+	.carousel-next {
+		right: -6px;
+	}
+}
+
+/* =========================================================
+   Loading skeleton (upcoming events)
+   ========================================================= */
+
+.skeleton-card {
+	pointer-events: none;
+}
+
+.skeleton-block {
+	display: block;
+	background: linear-gradient(90deg,
+			#ececec 25%,
+			#f7f7f7 50%,
+			#ececec 75%);
+	background-size: 200% 100%;
+	animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-line {
+	height: 0.8rem;
+	margin-bottom: 0.6rem;
+	border-radius: 999px;
+}
+
+.skeleton-date {
+	width: 40%;
+}
+
+.skeleton-title {
+	height: 1.1rem;
+	width: 75%;
+	margin-bottom: 0.8rem;
+}
+
+.skeleton-short {
+	width: 55%;
+}
+
+.skeleton-button {
+	width: 8rem;
+	height: 1.7rem;
+	margin-top: 0.4rem;
+	border-radius: 999px;
+}
+
+@keyframes skeleton-shimmer {
+	0% {
+		background-position: 200% 0;
+	}
+
+	100% {
+		background-position: -200% 0;
+	}
+}
+
+/* 動きを減らす設定の人にはアニメーションを止める */
+@media (prefers-reduced-motion: reduce) {
+	.skeleton-block {
+		animation: none;
+	}
+}

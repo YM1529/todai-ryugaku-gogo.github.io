@@ -229,6 +229,7 @@ function setupLanguageSwitcher() {
 
 			document.documentElement.lang = selectedLanguage === "jp" ? "ja" : "en";
 			localStorage.setItem("preferredLanguage", selectedLanguage);
+			document.dispatchEvent(new CustomEvent("languagechange", { detail: selectedLanguage }));
 		});
 	});
 
