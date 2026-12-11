@@ -1,6 +1,6 @@
 (function () {
     const CSV_URL =
-        "https://docs.google.com/spreadsheets/d/e/2PACX-1vQGZ9LXAwUMBh-sDq6eqq6JfoBoQfuBA-VEw6cXIdeZXYoEGn_wJ0TjkpfY_9Bkp6a0wYxDXPGRYFRT/pub?output=csv";
+        "https://docs.google.com/spreadsheets/d/e/2PACX-1vSSz4SoJXhvWj9stUKHxfAjgkRH4lOAgQz0iJaghwFPJqw87Fg8T1YGkUvl3zmBTHW8dig5aidpFsN7/pub?gid=0&single=true&output=csv";
 
     const MESSAGES = {
         jp: { empty: "現在、予定されているイベントはありません。", error: "イベント情報を読み込めませんでした。", instagram: "Instagramで見る", inperson: "対面", online: "オンライン" },
@@ -83,7 +83,9 @@
                     descEn: obj.descen || obj.descriptionen || "",
                     link: obj.instagramlink || obj.instagram || "",
                     image: obj.image || "",
-                    format: parseFormat(obj.format || obj.type || "")
+                    format: parseFormat(obj.format || obj.type || ""),
+                    locationJp: obj.locationjp || obj.placejp || "",
+                    locationEn: obj.locationen || obj.placeen || ""
                 };
             })
             .filter(function (e) { return e.date && e.date >= today && (e.titleJp || e.titleEn); })
@@ -112,8 +114,8 @@
                 '<article class="upcoming-card skeleton-card is-visible" aria-hidden="true">' +
                 '<div class="upcoming-card-media"><div class="upcoming-card-noimage skeleton-block"></div></div>' +
                 '<div class="upcoming-card-body">' +
-                '<span class="skeleton-block skeleton-line skeleton-date"></span>' +
                 '<span class="skeleton-block skeleton-line skeleton-title"></span>' +
+                '<span class="skeleton-block skeleton-line skeleton-date"></span>' +
                 '<span class="skeleton-block skeleton-line"></span>' +
                 '<span class="skeleton-block skeleton-line skeleton-short"></span>' +
                 '<span class="skeleton-block skeleton-button"></span>' +
@@ -150,25 +152,35 @@
         track.innerHTML = events.map(function (e) {
             const title = lang === "jp" ? (e.titleJp || e.titleEn) : (e.titleEn || e.titleJp);
             const desc = lang === "jp" ? (e.descJp || e.descEn) : (e.descEn || e.descJp);
+            const location = lang === "jp" ? (e.locationJp || e.locationEn) : (e.locationEn || e.locationJp);
             const hasLink = /^https?:\/\//i.test(e.link);
+
+            // 日付の下の行：対面/オンラインのバッジ + （対面のときだけ）場所
             const badge = e.format
                 ? '<span class="upcoming-badge badge-' + e.format + '">' + escapeHTML(msg[e.format]) + "</span>"
                 : "";
-
+            const place = (e.format === "inperson" && location)
+                ? '<span class="upcoming-location">' + escapeHTML(location) + "</span>"
+                : "";
+            const meta = (badge || place)
+                ? '<div class="upcoming-meta">' + badge + place + "</div>"
+                : "";
             return (
                 '<article class="upcoming-card' + (revealed ? " is-visible" : "") + '">' +
                 '<div class="upcoming-card-media">' +
                 (e.image
                     ? '<img src="' + escapeHTML(e.image) + '" alt="' + escapeHTML(title) + '" loading="lazy">'
                     : '<div class="upcoming-card-noimage"></div>') +
-                badge +
                 "</div>" +
                 '<div class="upcoming-card-body">' +
-                '<p class="upcoming-date">' + escapeHTML(formatDate(e.date, lang)) + "</p>" +
                 "<h3>" + escapeHTML(title) + "</h3>" +
+                '<p class="upcoming-date">' + escapeHTML(formatDate(e.date, lang)) + "</p>" +
+                meta +
                 (desc ? "<p>" + escapeHTML(desc) + "</p>" : "") +
                 (hasLink
-                    ? '<a class="upcoming-link" href="' + escapeHTML(e.link) + '" target="_blank" rel="noopener">' + escapeHTML(msg.instagram) + "</a>"
+                    ? '<a class="upcoming-link" href="' + escapeHTML(e.link) + '" target="_blank" rel="noopener">' +
+                    '<img class="upcoming-link-icon" src="images/Instagram_Glyph_White.png" alt="">' +
+                    "<span>" + escapeHTML(msg.instagram) + "</span></a>"
                     : "") +
                 "</div></article>"
             );
