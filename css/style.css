@@ -1614,3 +1614,278 @@ ol {
 		transform: translateX(0);
 	}
 }
+
+/* =========================================================
+   Events archive: year select + vertical timeline
+   ※ style.css の末尾に追記してください
+   ========================================================= */
+
+/* 旧 .event-highlights と同じグレー背景（全幅） */
+.event-archive {
+	background-color: var(--color-light-grey);
+	width: 100%;
+	max-width: none;
+	padding-inline: max(1rem, calc((100% - var(--max-width)) / 2));
+}
+
+/* タイムラインと「ホームに戻る」の間隔 */
+#archive-timeline {
+	margin-bottom: 3rem;
+}
+
+/* ---- 年プルダウン ---- */
+.archive-controls {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	margin: 1.5rem 0 2rem;
+}
+
+.archive-controls label {
+	font-weight: 700;
+}
+
+#archive-year {
+	min-width: 8rem;
+	padding: 0.55rem 2.6rem 0.55rem 1.1rem;
+	border: 1px solid var(--color-primary);
+	border-radius: var(--radius-pill, 999px);
+	background-color: var(--color-white);
+	/* ▼ を自前で描いて、右端から少し離す */
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231689e8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 1.1rem center;
+	background-size: 12px 8px;
+	-webkit-appearance: none;
+	appearance: none;
+	color: var(--color-primary);
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+#archive-year:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
+/* ---- タイムライン ----
+   左：月ラベル / 線上：丸い目印 / 右：カード */
+.timeline {
+	--tl-label: 5rem;
+	position: relative;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* 縦線 */
+.timeline::before {
+	content: "";
+	position: absolute;
+	top: 0.9rem;
+	bottom: 0;
+	left: var(--tl-label);
+	width: 2px;
+	transform: translateX(-50%);
+	background-color: var(--color-border);
+}
+
+.timeline-item {
+	position: relative;
+	display: grid;
+	grid-template-columns: var(--tl-label) minmax(0, 1fr);
+	padding-bottom: 1.5rem;
+}
+
+.timeline-item:last-child {
+	padding-bottom: 0;
+}
+
+/* 丸い目印（すべてのイベントに付く） */
+.timeline-item::before {
+	content: "";
+	position: absolute;
+	top: 0.7rem;
+	left: var(--tl-label);
+	width: 14px;
+	height: 14px;
+	transform: translateX(-50%);
+	border: 3px solid var(--color-primary);
+	border-radius: 50%;
+	background-color: var(--color-white);
+	z-index: 1;
+}
+
+.timeline-month {
+	padding: 0.35rem 1.4rem 0 0;
+	color: var(--color-primary);
+	font-size: 1.15rem;
+	font-weight: 900;
+	text-align: right;
+	line-height: 1.4;
+}
+
+.timeline-card {
+	margin-left: 1.4rem;
+	min-width: 0;
+	/* 画像ギャラリーが横にはみ出してもカード幅を保つ */
+	padding: 1.25rem 1.5rem;
+	background-color: var(--color-white);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-card, 1.2rem);
+}
+
+.timeline-card .upcoming-badge {
+	display: inline-block;
+	margin-bottom: 0.5rem;
+}
+
+.timeline-card h4 {
+	display: block;
+	margin: 0;
+	padding: 0;
+	background: none;
+}
+
+.timeline-desc {
+	margin-top: 0.9rem;
+}
+
+.timeline-desc p {
+	margin-bottom: 0.6rem;
+}
+
+/* ---- 画像ギャラリー：はみ出したら横スクロール ---- */
+.timeline-gallery {
+	display: flex;
+	gap: 0.75rem;
+	margin-top: 1rem;
+	padding-bottom: 0.5rem;
+	overflow-x: auto;
+	scroll-snap-type: x proximity;
+}
+
+.timeline-gallery img {
+	flex: none;
+	width: auto;
+	height: 200px;
+	max-width: none;
+	border-radius: 0.6rem;
+	scroll-snap-align: start;
+}
+
+/* ---- スマホ：月ラベルをカードの上に出し、線は左端に寄せる ---- */
+@media screen and (max-width: 600px) {
+	.timeline {
+		--tl-line: 7px;
+	}
+
+	.timeline::before {
+		left: var(--tl-line);
+	}
+
+	.timeline-item {
+		display: block;
+		padding-left: 2rem;
+	}
+
+	.timeline-item::before {
+		left: var(--tl-line);
+	}
+
+	.timeline-month {
+		display: block;
+		padding: 0;
+		text-align: left;
+	}
+
+	.timeline-item.has-month .timeline-month {
+		margin-bottom: 0.4rem;
+	}
+
+	/* 月ラベルが無い行は空の span を詰める */
+	.timeline-item:not(.has-month) .timeline-month {
+		display: none;
+	}
+
+	.timeline-card {
+		margin-left: 0;
+		padding: 1rem;
+	}
+
+	.timeline-gallery img {
+		height: 160px;
+	}
+}
+
+/* =========================================================
+   Sub-page hero titles: 左から白がふわっと溶けるグラデーション
+   ※ style.css の末尾に追記してください
+   （前回のパネル版・暗いオーバーレイ版は削除してこちらに置き換え）
+   ========================================================= */
+
+/* 全面の白い膜ではなく、左側だけ白 → 右へ透明に。右側の写真は元の明るさのまま */
+.hero-about::after,
+.hero-events::after,
+.hero-sns::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(90deg,
+			rgba(255, 255, 255, 0.78) 0%,
+			rgba(255, 255, 255, 0.55) 30%,
+			rgba(255, 255, 255, 0) 65%);
+	z-index: 1;
+}
+
+/* パネルは使わない */
+.hero-about-content,
+.hero-events-content,
+.hero-sns-content {
+	padding: 0;
+	border-radius: 0;
+	background: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+	box-shadow: none;
+}
+
+.hero-about-content h1,
+.hero-events-content h1,
+.hero-sns-content h1 {
+	margin: 0;
+	color: var(--color-text);
+	text-shadow: none;
+	/* 3ページ共通のタイトルサイズ（ここだけ変えれば全部そろう） */
+	font-size: clamp(1.8rem, 4vw, 2.8rem);
+	font-weight: 900;
+	line-height: 1.35;
+}
+
+/* スマホ：画面が狭く写真が隠れやすいので、白を少し長めに */
+@media screen and (max-width: 800px) {
+
+	.hero-about::after,
+	.hero-events::after,
+	.hero-sns::after {
+		background: linear-gradient(90deg,
+				rgba(255, 255, 255, 0.78) 0%,
+				rgba(255, 255, 255, 0.5) 50%,
+				rgba(255, 255, 255, 0) 100%);
+	}
+
+	.hero-about-content,
+	.hero-events-content,
+	.hero-sns-content {
+		left: 1rem;
+		right: 1rem;
+		max-width: none;
+	}
+
+	.hero-about-content h1,
+	.hero-events-content h1,
+	.hero-sns-content h1 {
+		font-size: clamp(1.5rem, 6vw, 2rem);
+	}
+}
