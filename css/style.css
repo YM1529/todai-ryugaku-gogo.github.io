@@ -1769,7 +1769,7 @@ ol {
 .timeline-gallery img {
 	flex: none;
 	width: auto;
-	height: 200px;
+	height: 250px;
 	max-width: none;
 	border-radius: 0.6rem;
 	scroll-snap-align: start;
