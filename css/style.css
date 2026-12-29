@@ -343,7 +343,7 @@ ol {
 	margin: 0;
 }
 
-.information-notice p + p {
+.information-notice p+p {
 	margin-top: 0.6rem;
 }
 
@@ -1137,6 +1137,7 @@ ol {
 	object-fit: cover;
 	background-color: var(--color-light-blue);
 }
+
 /* ---- 日付の下の行：バッジ + 場所 ---- */
 .upcoming-meta {
 	display: flex;
@@ -1203,14 +1204,20 @@ ol {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.4rem;
-	margin-top: auto;
-	align-self: flex-start;
 	padding: 0.3rem 0.9rem 0.3rem 0.7rem;
 	border-radius: 999px;
 	background-color: var(--color-primary);
 	color: var(--color-white);
 	font-size: 0.8rem;
 	font-weight: 500;
+}
+
+/* ボタンをまとめてカード下部に揃える（入りきらなければ折り返す） */
+.upcoming-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-top: auto;
 }
 
 .upcoming-link-icon {
@@ -1503,6 +1510,7 @@ ol {
 		transition: none;
 	}
 }
+
 /* =========================================================
    Mobile menu: small panel behind the links + staggered fade-in
    - 開くたびに必ず最初から再生（keyframes）

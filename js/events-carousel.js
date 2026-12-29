@@ -3,9 +3,14 @@
         "https://docs.google.com/spreadsheets/d/e/2PACX-1vSSz4SoJXhvWj9stUKHxfAjgkRH4lOAgQz0iJaghwFPJqw87Fg8T1YGkUvl3zmBTHW8dig5aidpFsN7/pub?gid=0&single=true&output=csv";
 
     const MESSAGES = {
-        jp: { empty: "現在、予定されているイベントはありません。", error: "イベント情報を読み込めませんでした。", instagram: "Instagramで見る", inperson: "対面", online: "オンライン" },
-        en: { empty: "No upcoming events at the moment.", error: "Could not load event information.", instagram: "View on Instagram", inperson: "In-person", online: "Online" }
+        jp: { empty: "現在、予定されているイベントはありません。", error: "イベント情報を読み込めませんでした。", instagram: "Instagramで見る", form: "参加フォーム", inperson: "対面", online: "オンライン" },
+        en: { empty: "No upcoming events at the moment.", error: "Could not load event information.", instagram: "View on Instagram", form: "Sign-up form", inperson: "In-person", online: "Online" }
     };
+
+    // 参加フォームボタン用のアイコン（画像ファイル不要）
+    const FORM_ICON =
+        '<svg class="upcoming-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>';
 
     let events = [];
     let status = "loading"; // loading | ok | error
@@ -82,6 +87,7 @@
                     descJp: obj.descjp || obj.descriptionjp || "",
                     descEn: obj.descen || obj.descriptionen || "",
                     link: obj.instagramlink || obj.instagram || "",
+                    formLink: obj.formlink || obj.form || "",
                     image: obj.image || "",
                     format: parseFormat(obj.format || obj.type || ""),
                     locationJp: obj.locationjp || obj.placejp || "",
@@ -148,12 +154,27 @@
             updateArrows();
             return;
         }
-        
+
         track.innerHTML = events.map(function (e) {
             const title = lang === "jp" ? (e.titleJp || e.titleEn) : (e.titleEn || e.titleJp);
             const desc = lang === "jp" ? (e.descJp || e.descEn) : (e.descEn || e.descJp);
             const location = lang === "jp" ? (e.locationJp || e.locationEn) : (e.locationEn || e.locationJp);
             const hasLink = /^https?:\/\//i.test(e.link);
+            const hasForm = /^https?:\/\//i.test(e.formLink);
+
+            // カード下部のボタン（URLがあるものだけ表示）
+            const formButton = hasForm
+                ? '<a class="upcoming-link" href="' + escapeHTML(e.formLink) + '" target="_blank" rel="noopener">' +
+                FORM_ICON + "<span>" + escapeHTML(msg.form) + "</span></a>"
+                : "";
+            const instagramButton = hasLink
+                ? '<a class="upcoming-link" href="' + escapeHTML(e.link) + '" target="_blank" rel="noopener">' +
+                '<img class="upcoming-link-icon" src="images/Instagram_Glyph_White.png" alt="">' +
+                "<span>" + escapeHTML(msg.instagram) + "</span></a>"
+                : "";
+            const actions = (formButton || instagramButton)
+                ? '<div class="upcoming-actions">' + formButton + instagramButton + "</div>"
+                : "";
 
             // 日付の下の行：対面/オンラインのバッジ + （対面のときだけ）場所
             const badge = e.format
@@ -177,11 +198,7 @@
                 '<p class="upcoming-date">' + escapeHTML(formatDate(e.date, lang)) + "</p>" +
                 meta +
                 (desc ? "<p>" + escapeHTML(desc) + "</p>" : "") +
-                (hasLink
-                    ? '<a class="upcoming-link" href="' + escapeHTML(e.link) + '" target="_blank" rel="noopener">' +
-                    '<img class="upcoming-link-icon" src="images/Instagram_Glyph_White.png" alt="">' +
-                    "<span>" + escapeHTML(msg.instagram) + "</span></a>"
-                    : "") +
+                actions +
                 "</div></article>"
             );
         }).join("");
