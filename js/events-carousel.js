@@ -267,6 +267,7 @@
     }
 
     /* ---------- Init ---------- */
+    //
     document.addEventListener("DOMContentLoaded", function () {
         if (!document.getElementById("upcoming-events-track")) return;
 
